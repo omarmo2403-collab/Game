@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Open Multiplication Game in Browser",
+			"type": "shell",
+			"command": "start index.html",
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

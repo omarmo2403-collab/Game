@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practice your math skills with addition, subtraction, multiplication, and division. Timed challenges, difficulty levels, and score tracking.">
+  <title>Math Operations Game — Sharpen Your Mental Math</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="app-header" role="banner">
+    <h1 class="app-title">
+      <span class="app-title-icon" aria-hidden="true">✦</span>
+      MathBlitz
+    </h1>
+    <p class="app-subtitle">Sharpen your mental math</p>
+  </header>
+
+  <!-- ===== Settings Bar ===== -->
+  <nav class="settings-bar" aria-label="Game settings">
+    <!-- Operation Selector -->
+    <fieldset class="setting-group" id="operation-group">
+      <legend class="setting-label">Operation</legend>
+      <div class="op-buttons" role="radiogroup" aria-label="Choose operation">
+        <button class="op-btn" data-op="+" role="radio" aria-checked="false" aria-label="Addition">+</button>
+        <button class="op-btn" data-op="-" role="radio" aria-checked="false" aria-label="Subtraction">−</button>
+        <button class="op-btn" data-op="*" role="radio" aria-checked="true" aria-label="Multiplication">×</button>
+        <button class="op-btn" data-op="/" role="radio" aria-checked="false" aria-label="Division">÷</button>
+        <button class="op-btn" data-op="mix" role="radio" aria-checked="false" aria-label="Mixed mode">Mix</button>
+      </div>
+    </fieldset>
+
+    <!-- Difficulty Selector -->
+    <fieldset class="setting-group" id="difficulty-group">
+      <legend class="setting-label">Difficulty</legend>
+      <div class="difficulty-buttons" role="radiogroup" aria-label="Choose difficulty">
+        <button class="diff-btn" data-diff="easy" role="radio" aria-checked="false">Easy</button>
+        <button class="diff-btn active" data-diff="medium" role="radio" aria-checked="true">Medium</button>
+        <button class="diff-btn" data-diff="hard" role="radio" aria-checked="false">Hard</button>
+      </div>
+    </fieldset>
+  </nav>
+
+  <!-- ===== Main Game Card ===== -->
+  <main class="container" role="main">
+    <!-- Timer Controls -->
+    <div class="timer-section">
+      <button id="timer-toggle" class="timer-toggle-btn" aria-label="Start timed mode">
+        <span class="timer-icon" aria-hidden="true">⏱</span>
+        <span id="timer-label">Start Timed Mode</span>
+      </button>
+      <div id="timer-display" class="timer-display hidden" aria-live="polite" aria-atomic="true">
+        <div class="timer-bar-track">
+          <div id="timer-bar" class="timer-bar"></div>
+        </div>
+        <span id="timer-text" class="timer-text">60s</span>
+      </div>
+    </div>
+
+    <!-- Streak -->
+    <div id="streak-display" class="streak-display hidden" aria-live="polite">
+      <span class="streak-fire" aria-hidden="true">🔥</span>
+      <span id="streak-count">0</span> streak
+    </div>
+
+    <!-- Question -->
+    <div id="question" class="question" aria-live="assertive" aria-atomic="true"></div>
+
+    <!-- Answer Input -->
+    <label for="answer" class="sr-only">Your answer</label>
+    <input type="number" id="answer" placeholder="Your Answer" autocomplete="off" aria-label="Type your answer" />
+
+    <!-- Submit -->
+    <button id="submit" class="submit-btn" aria-label="Submit your answer">Submit Answer</button>
+
+    <!-- Result Feedback -->
+    <div id="result" class="result" aria-live="polite" aria-atomic="true"></div>
+
+    <hr />
+
+    <!-- Score Row -->
+    <div class="score-row" aria-label="Score summary">
+      <span class="score-item score-correct">
+        <span class="score-dot correct-dot" aria-hidden="true"></span>
+        Correct: <strong id="correct" aria-live="polite">0</strong>
+      </span>
+      <span class="score-item score-incorrect">
+        <span class="score-dot incorrect-dot" aria-hidden="true"></span>
+        Incorrect: <strong id="incorrect" aria-live="polite">0</strong>
+      </span>
+    </div>
+
+    <!-- High Score -->
+    <div id="highscore-row" class="highscore-row" aria-live="polite">
+      <span class="highscore-icon" aria-hidden="true">👑</span> Best: <strong id="highscore">0</strong>
+    </div>
+
+    <!-- Attempts History -->
+    <div id="attempts-history-container">
+      <h2 class="history-title">Attempts History</h2>
+      <ul id="attempts-history" aria-label="List of recent attempts"></ul>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="app-footer" role="contentinfo">
+    <p>Press <kbd>Enter</kbd> to submit &middot; Switch operations with <kbd>1</kbd>–<kbd>5</kbd></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
